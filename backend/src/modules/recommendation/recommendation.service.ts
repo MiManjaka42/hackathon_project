@@ -48,8 +48,8 @@ export class RecommendationService {
     // Sort by score descending
     scoredDishes.sort((a, b) => b.score - a.score);
 
-    // Ensure we have at least 3 dishes
-    if (scoredDishes.length < 3) {
+    // Ensure we have at least 7 dishes
+    if (scoredDishes.length < 7) {
       this.logger.warn(
         `Only ${scoredDishes.length} dishes available for recommendations`,
       );
@@ -57,7 +57,7 @@ export class RecommendationService {
 
     return {
       main: scoredDishes[0],
-      alternatives: scoredDishes.slice(1, 3),
+      alternatives: scoredDishes.slice(1, 7),
     };
   }
 
